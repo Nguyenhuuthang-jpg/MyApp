@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hệ thống Quản lý Đăng ký Môn học - StudentReg</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Toast Notifications Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="logo-area">
+        <div class="logo-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+        </div>
+        <span class="logo-text">Student<span>Reg</span></span>
+      </div>
+
+      <nav class="sidebar-menu">
+        <a href="#dashboard" class="menu-item active" data-target="dashboard">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+          Dashboard
+        </a>
+        <a href="#students" class="menu-item" data-target="students">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          Sinh Viên
+        </a>
+        <a href="#enrolments" class="menu-item" data-target="enrolments">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          Đăng Ký Môn
+        </a>
+        <a href="#tutors" class="menu-item" data-target="tutors">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          Giảng Viên
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-avatar">AD</div>
+        <div class="user-info">
+          <span class="user-name">Administrator</span>
+          <span class="user-role">Hệ Thống</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <header class="top-bar">
+        <h1 id="page-title">Tổng quan hệ thống</h1>
+        <div class="header-actions">
+          <div class="current-date">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            <span id="live-date">31/05/2026</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="content-body">
+        
+        <!-- SECTION: DASHBOARD -->
+        <section id="sect-dashboard" class="content-section active">
+          <!-- Stats Grid -->
+          <div class="stats-grid">
+            <div class="stat-card card-gradient-1">
+              <div class="stat-body">
+                <span class="stat-title">Tổng Sinh Viên</span>
+                <span class="stat-value" id="stat-students">0</span>
+              </div>
+              <div class="stat-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+              </div>
+            </div>
+
+            <div class="stat-card card-gradient-2">
+              <div class="stat-body">
+                <span class="stat-title">Giảng Viên Hướng Dẫn</span>
+                <span class="stat-value" id="stat-tutors">0</span>
+              </div>
+              <div class="stat-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+              </div>
+            </div>
+
+            <div class="stat-card card-gradient-3">
+              <div class="stat-body">
+                <span class="stat-title">Môn Học / Học Phần</span>
+                <span class="stat-value" id="stat-modules">0</span>
+              </div>
+              <div class="stat-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+              </div>
+            </div>
+
+            <div class="stat-card card-gradient-4">
+              <div class="stat-body">
+                <span class="stat-title">Lượt Đăng Ký</span>
+                <span class="stat-value" id="stat-enrolments">0</span>
+              </div>
+              <div class="stat-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dashboard Charts & Lists Layout -->
+          <div class="dashboard-grid">
+            <div class="grid-card main-chart-card">
+              <div class="card-header">
+                <h2>Top 5 Môn Học Đăng Ký Nhiều Nhất</h2>
+              </div>
+              <div class="card-content">
+                <div class="chart-mockup" id="top-courses-chart">
+                  <!-- Dynamic bar lines rendered here -->
+                  <div class="loading">Đang tải biểu đồ...</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-card info-list-card">
+              <div class="card-header">
+                <h2>Phân Phối Theo Giảng Viên</h2>
+              </div>
+              <div class="card-content">
+                <ul class="simple-list" id="tutor-distribution-list">
+                  <div class="loading">Đang tải phân phối...</div>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION: STUDENTS -->
+        <section id="sect-students" class="content-section">
+          <!-- Control Panel -->
+          <div class="control-panel">
+            <div class="search-box">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input type="text" id="search-student" placeholder="Tìm kiếm sinh viên theo tên, ID, email...">
+            </div>
+            
+            <div class="filter-actions">
+              <select id="filter-tutor" class="filter-select" aria-label="Lọc theo giảng viên">
+                <option value="">Tất cả giảng viên</option>
+                <!-- Dynamic options -->
+              </select>
+              
+              <button class="btn btn-primary" onclick="openStudentModal()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                Thêm Sinh Viên
+              </button>
+            </div>
+          </div>
+
+          <!-- Students Data Table Container -->
+          <div class="table-container">
+            <table class="data-table" id="students-table">
+              <thead>
+                <tr>
+                  <th>Mã SV (SID)</th>
+                  <th>Họ và Tên</th>
+                  <th>Email</th>
+                  <th>GV Hướng Dẫn</th>
+                  <th>Hình Thức Học</th>
+                  <th>Hình Thức Thi</th>
+                  <th class="actions-col">Hành Động</th>
+                </tr>
+              </thead>
+              <tbody id="students-list-body">
+                <tr>
+                  <td colspan="7" class="text-center">Đang tải danh sách sinh viên...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION: ENROLMENTS -->
+        <section id="sect-enrolments" class="content-section">
+          <!-- Control Panel -->
+          <div class="control-panel">
+            <div class="search-box">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input type="text" id="search-enrolment" placeholder="Tìm đăng ký theo tên, mã SV, mã môn...">
+            </div>
+
+            <button class="btn btn-primary" onclick="openEnrolModal()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="19" y1="8" x2="19" y2="14"></line><line x1="16" y1="11" x2="22" y2="11"></line></svg>
+              Đăng Ký Môn Học
+            </button>
+          </div>
+
+          <!-- Enrolment Table -->
+          <div class="table-container">
+            <table class="data-table" id="enrolments-table">
+              <thead>
+                <tr>
+                  <th>Năm Học</th>
+                  <th>Mã SV</th>
+                  <th>Họ Tên Sinh Viên</th>
+                  <th>Mã Môn Học</th>
+                  <th>Tên Môn Học</th>
+                  <th class="actions-col">Hành Động</th>
+                </tr>
+              </thead>
+              <tbody id="enrolments-list-body">
+                <tr>
+                  <td colspan="6" class="text-center">Đang tải danh sách đăng ký...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION: TUTORS -->
+        <section id="sect-tutors" class="content-section">
+          <div class="tutors-grid" id="tutors-grid-container">
+            <!-- Dynamic cards generated here -->
+            <div class="loading">Đang tải danh sách giảng viên...</div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL: ADD / EDIT STUDENT -->
+  <div id="student-modal" class="modal-backdrop">
+    <div class="modal-box glass">
+      <div class="modal-header">
+        <h2 id="student-modal-title">Thêm Sinh Viên Mới</h2>
+        <button class="close-btn" onclick="closeStudentModal()">&times;</button>
+      </div>
+      <form id="student-form" onsubmit="saveStudent(event)">
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="student-sid">Mã Sinh Viên (SID) <span class="required">*</span></label>
+              <input type="text" id="student-sid" required placeholder="Ví dụ: 1013">
+            </div>
+            <div class="form-group">
+              <label for="student-sname">Họ và Tên <span class="required">*</span></label>
+              <input type="text" id="student-sname" required placeholder="Ví dụ: Nguyễn Văn A">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="student-email">Email <span class="required">*</span></label>
+              <input type="email" id="student-email" required placeholder="name@domain.com">
+            </div>
+            <div class="form-group">
+              <label for="student-tutor">Giảng Viên Hướng Dẫn</label>
+              <select id="student-tutor">
+                <option value="">-- Không có --</option>
+                <!-- Dynamic options -->
+              </select>
+            </div>
+          </div>
+
+          <div class="form-divider">Sở thích học tập & Đánh giá</div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="student-tpref">Hình thức học tập ưa thích</label>
+              <select id="student-tpref">
+                <option value="">-- Chọn hình thức --</option>
+                <option value="Online">Online (Trực tuyến)</option>
+                <option value="F-2-F">F-2-F (Trực tiếp mặt đối mặt)</option>
+                <option value="Blended">Blended (Kết hợp trực tuyến & trực tiếp)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="student-apref">Hình thức kiểm tra ưa thích</label>
+              <select id="student-apref">
+                <option value="">-- Chọn hình thức --</option>
+                <option value="No Exam">No Exam (Không thi cuối kỳ)</option>
+                <option value="Project">Project (Làm đồ án)</option>
+                <option value="Coursework">Coursework (Làm bài tập lớn)</option>
+                <option value="Exam">Exam (Thi viết tập trung)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeStudentModal()">Hủy bỏ</button>
+          <button type="submit" class="btn btn-primary">Lưu thông tin</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: REGISTER ENROLMENT -->
+  <div id="enrol-modal" class="modal-backdrop">
+    <div class="modal-box glass">
+      <div class="modal-header">
+        <h2>Đăng Ký Môn Học Cho Sinh Viên</h2>
+        <button class="close-btn" onclick="closeEnrolModal()">&times;</button>
+      </div>
+      <form id="enrol-form" onsubmit="saveEnrolment(event)">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="enrol-student">Chọn Sinh Viên <span class="required">*</span></label>
+            <select id="enrol-student" required>
+              <option value="">-- Chọn sinh viên đăng ký --</option>
+              <!-- Dynamic options -->
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="enrol-module">Chọn Môn Học / Học Phần <span class="required">*</span></label>
+            <select id="enrol-module" required>
+              <option value="">-- Chọn học phần giảng dạy --</option>
+              <!-- Dynamic options -->
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="enrol-year">Năm Học <span class="required">*</span></label>
+            <select id="enrol-year" required>
+              <option value="2025-2026">2025-2026</option>
+              <option value="2024-2025">2024-2025</option>
+              <option value="2018-2019">2018-2019</option>
+              <option value="2017-2018">2017-2018</option>
+              <option value="2016-2017">2016-2017</option>
+              <option value="2015-2016">2015-2016</option>
+              <option value="2014-2015">2014-2015</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeEnrolModal()">Hủy bỏ</button>
+          <button type="submit" class="btn btn-primary">Đăng ký học</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

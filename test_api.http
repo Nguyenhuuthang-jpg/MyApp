@@ -1,0 +1,63 @@
+### 1. Lấy thông tin thống kê Dashboard
+GET http://localhost:1000/api/dashboard
+
+###
+
+### 2. Lấy danh sách toàn bộ Sinh viên (GET)
+GET http://localhost:1000/api/students
+
+###
+
+### 3. Thêm mới một Sinh viên (POST)
+POST http://localhost:1000/api/students
+Content-Type: application/json
+
+{
+  "sid": "9999",
+  "sname": "Nguyen Hoang Nam",
+  "email": "namnh@gmail.com",
+  "tutor_id": "1000",
+  "tpreference": "Online",
+  "apreference": "Project"
+}
+
+###
+
+### 4. Cập nhật thông tin Sinh viên vừa tạo (PUT)
+PUT http://localhost:1000/api/students/9999
+Content-Type: application/json
+
+{
+  "sname": "Nguyen Hoang Nam (Updated)",
+  "email": "namnh_new@gmail.com",
+  "tutor_id": "1001",
+  "tpreference": "Blended",
+  "apreference": "Coursework"
+}
+
+###
+
+### 5. Đăng ký môn học mới cho Sinh viên (POST Enrolment)
+POST http://localhost:1000/api/enrolments
+Content-Type: application/json
+
+{
+  "sid": "9999",
+  "mid": "101",
+  "acad_year": "2025-2026"
+}
+
+###
+
+### 6. Lấy danh sách Đăng ký môn học (GET Enrolments)
+GET http://localhost:1000/api/enrolments
+
+###
+
+### 7. Hủy đăng ký môn học của Sinh viên (DELETE Enrolment)
+DELETE http://localhost:1000/api/enrolments?sid=9999&mid=101&acad_year=2025-2026
+
+###
+
+### 8. Xóa Sinh viên khỏi hệ thống (DELETE)
+DELETE http://localhost:1000/api/students/9999
